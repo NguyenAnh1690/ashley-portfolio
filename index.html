@@ -980,117 +980,181 @@
                      Nhớ LÀM MỜ số liệu bảo mật trên ảnh trước khi thêm.
        ------------------------------------------------------------------ */
     const projectsData = [
+      // ===== RUNWAY: 1 thẻ, bên trong mỗi khối { } của "scopes" = 1 THƯ MỤC theo scope công việc =====
       {
-        title: "Luxury Fashion O2O",
+        title: "Runway Vietnam – O2O Marketing",
         client: "Global Link – Runway Vietnam · 2026 – Now",
-        category: "Luxury Fashion · O2O",
+        category: "Luxury Fashion · 4 Scopes",
         icon: "fa-solid fa-gem",
         metric: "30%+",
         metricLabel: "Online → Boutique",
-        summary: "Planned and managed Meta Ads end-to-end, driving online-to-offline conversion: over 30% of online-engaged customers converted into in-store visits at Diamond Plaza (HCMC) and T Place (Hanoi). Monthly performance reporting to the CEO.",
-        tags: ["Meta Ads", "O2O Strategy", "KOL/KOC", "Looker Studio"],
-        context: "Runway Vietnam is a luxury fashion retailer with boutiques at Diamond Plaza (HCMC) and T Place (Hanoi). The goal was to turn online engagement into in-store boutique visits, and to give the CEO and management clear visibility of marketing performance.",
-        solution: [
-          "Planned and managed Meta Ads campaigns, owning campaign structure, audience segmentation, and budget pacing end-to-end.",
-          "Partnered with the in-house team to review and approve agency proposals for KOL/KOC booking campaigns.",
-          "Built and delivered monthly performance reports for the CEO and management, covering reach, traffic, leads, conversion, revenue, and ad spend.",
-          "Led a 5-person marketing team at the CEO’s request, one month after joining."
-        ],
-        results: [
-          "Over 30% of online-engaged customers converted into in-store boutique visits (tracked via survey).",
-          "Monthly reporting gave management a single view of reach, leads, revenue and ad spend."
-        ],
-        video: { type: "youtube", src: "" },   // VD: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-        link: "",                               // VD: "https://www.instagram.com/runwayvietnam"
-        linkLabel: "View live channel",
-        report: ""                              // VD: "assets/reports/runway-o2o-dashboard.pdf"
-      },
-      {
-        title: "Summer Sale – Bottom-up Digital Plan",
-        client: "Global Link – Runway Vietnam · Jul 2026",
-        category: "Media Planning · O2O",
-        icon: "fa-solid fa-chart-pie",
-        metric: "148%",
-        metricLabel: "Leads vs plan",
-        summary: "Built a bottom-up digital plan for the Summer Sale (up to 90% off) with one KPI: new customers walking into the boutiques. Worked backwards from store visits to bookings, leads and budget, then ran Meta Ads in 4 phases. Delivered 148% of planned leads with Messaging CPL 14% below plan.",
-        tags: ["Media Planning", "Meta Ads", "Bottom-up Budgeting", "O2O", "KOL/KOC"],
-        context: "Runway Vietnam ran a short Summer Sale (up to 90% off) at its Diamond Plaza (HCMC) and T Place (Hanoi) boutiques. The main KPI was not online sales but NEW customers visiting the store, so the plan had to connect ad spend to real foot traffic, using leads → bookings → show-ups as the intermediate KPIs.",
-        solution: [
-          "Bottom-up budgeting: started from the store-visit KPI, added an 85% attainment buffer, then worked backwards through show-up rate, booking rate, qualified lead rate and new-customer share to get the leads needed and the paid budget (target CPL + 10% buffer).",
-          "Split new-customer sources: KOL/KOC store codes (~60%), paid ads (~20%), VIP referral (~13%) and organic walk-ins (~7%), so each channel had its own target and could be measured.",
-          "4-phase rollout: Teasing → Countdown (geo-radius DIR + Spark KOC, single CTA: inbox Zalo & book a store visit) → Launch (read CPL, booking and show-up rate on day 4, shift budget to winners, turn on RET with last-call urgency) → Final Push (calls & Messenger to confirm bookings).",
-          "Audience: geo-radius 10–15 km around each boutique, age 28–45, luxury and high-income interests; RET pool (video 75%+, engagers, booked-but-not-visited) used to remind people and reduce no-shows.",
-          "Built a performance report by objective and by creative to compare plan vs actual."
-        ],
-        results: [
-          "Leads reached 148% of plan; reach 257% and engagement 307% of plan.",
-          "Messaging campaign CPL came in 14% below plan; video cost per view 44% below plan.",
-          "Spend ran at 129% of plan while leads reached 148%, so leads grew faster than spend."
-        ],
-        plan: {
-          note: "Budget, reach, leads and customer numbers are confidential and hidden. Only the method, ratios and % vs. plan are shown.",
-          funnel: [
-            { label: "KPI: new customers visiting the store", rule: "Main KPI", value: "" },
-            { label: "Planned new customers", rule: "KPI ÷ 85% attainment", value: "" },
-            { label: "Bookings needed", rule: "÷ 65% show-up rate", value: "" },
-            { label: "Qualified leads needed", rule: "÷ 60% qualified → booking", value: "" },
-            { label: "New-customer leads from ads", rule: "÷ 35% qualified lead rate", value: "" },
-            { label: "Total ad leads needed", rule: "÷ 85% leads are new (CRM excluded)", value: "" },
-            { label: "Paid ads budget", rule: "× target CPL + 10% buffer", value: "" }
-          ],
-          phases: [
-            { name: "Teasing", days: "Day −3 → 0", alloc: 30, text: "Awareness of the sale date, build interest pool" },
-            { name: "Countdown", days: "N−2 & N−1", alloc: 40, text: "Geo-radius DIR + Spark KOC, CTA: inbox Zalo & book a visit" },
-            { name: "Launch", days: "3 sale days", alloc: 30, text: "Read CPL, booking & show-up; scale winners; RET last-call" },
-            { name: "Final Push", days: "N+1 & N+2", alloc: 0, text: "Calls & Messenger, after-sale care (no ads budget)" }
-          ],
-          allocations: [
-            { title: "New-customer source mix", items: [
-              { label: "KOL/KOC (store codes)", pct: 60.2 }, { label: "Paid ads", pct: 20.3 },
-              { label: "VIP referral", pct: 12.7 }, { label: "Organic / walk-in", pct: 6.8 } ] },
-            { title: "Budget by objective (Meta)", items: [
-              { label: "Messaging / Lead-gen", pct: 70 }, { label: "Engagement", pct: 20 }, { label: "Video view", pct: 10 } ] },
-            { title: "Budget by audience", items: [
-              { label: "DIR – cold, geo 10–15 km", pct: 95 }, { label: "RET – warm (from this campaign)", pct: 5 },
-              { label: "LAL – test", pct: 0 } ] }
-          ],
-          assumptions: [
-            { metric: "Qualified lead rate (Meta)", benchmark: "30% – 50%", input: "35%", position: "Mid" },
-            { metric: "Show-up rate (booking → store)", benchmark: "48% – 65%", input: "65%", position: "High" },
-            { metric: "% leads that are new customers", benchmark: "80% – 90%", input: "85%", position: "Mid" },
-            { metric: "Purchase rate of new customers in store", benchmark: "40% – 60%", input: "50%", position: "Mid" },
-            { metric: "CTR Meta – Messaging", benchmark: "1.1% – 2.2%", input: "1.4%", position: "High" },
-            { metric: "Frequency (blended)", benchmark: "2 – 4", input: "3", position: "Mid" },
-            { metric: "View rate 3s (15s video)", benchmark: "25% – 45%", input: "35%", position: "Mid" },
-            { metric: "CPM Meta – Messaging", benchmark: "", input: "", position: "Mid" }
-          ],
-          kpis: [
-            { value: "148%", label: "Leads vs plan", note: "Actual leads ÷ planned leads", good: true },
-            { value: "257%", label: "Reach vs plan", note: "Geo-radius luxury audience", good: true },
-            { value: "307%", label: "Engagement vs plan", note: "Engagement campaign over-delivered", good: true },
-            { value: "−14%", label: "Messaging CPL vs plan", note: "Main lead campaign, cheaper than target", good: true },
-            { value: "−44%", label: "Cost per view vs plan", note: "Video view campaign", good: true },
-            { value: "129%", label: "Spend vs plan", note: "Leads grew faster than spend (148% vs 129%)", good: false }
-          ],
-          learnings: [
-            "By format in the Messaging campaign, Carousel had the lowest CPL; Album CPL was ~50% higher, so budget should move to Carousel/Single earlier.",
-            "Engagement and video campaigns over-delivered reach but brought almost no direct leads, which pushed the blended CPL ~25% above plan. Next time: keep them small for warm-up and put more of the budget into Messaging."
-          ]
-        },
-        // Ảnh plan gốc — số liệu bảo mật ĐÃ ĐƯỢC LÀM MỜ trước khi đưa vào thư mục assets/reports
-        gallery: [
-          { src: "assets/reports/summer-sale-plan-1-bottom-up.png", caption: "Bottom-up engine: KPI → leads → budget" },
-          { src: "assets/reports/summer-sale-plan-2-phases.png", caption: "Overall strategy by phase" },
-          { src: "assets/reports/summer-sale-plan-3-channel.png", caption: "Breakdown by channel × objective" },
-          { src: "assets/reports/summer-sale-plan-4-audience.png", caption: "Breakdown by audience (geo-radius)" },
-          { src: "assets/reports/summer-sale-plan-5-timeline.png", caption: "Breakdown by timeline" },
-          { src: "assets/reports/summer-sale-plan-6-hypothesis.png", caption: "Hypothesis & benchmark" },
-          { src: "assets/reports/summer-sale-report-plan-vs-actual.png", caption: "Report: plan vs actual" }
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View campaign",
-        report: "assets/reports/summer-sale-report-plan-vs-actual.png"
+        summary: "One luxury fashion retailer, four scopes of work: Meta Ads and O2O (30%+ of online-engaged customers converted into boutique visits), media planning (Summer Sale at 148% of planned leads), KOL/KOC and agency coordination, and monthly reporting with team leadership.",
+        tags: ["Meta Ads", "O2O Strategy", "Media Planning", "KOL/KOC", "Reporting"],
+        scopes: [
+          {
+            folder: "Paid Media & O2O",
+            session: "Performance Marketing",
+            desc: "Meta Ads driving 30%+ of online-engaged customers into the boutiques.",
+            title: "Luxury Fashion O2O",
+            client: "Global Link – Runway Vietnam · 2026 – Now",
+            category: "Luxury Fashion · O2O",
+            icon: "fa-solid fa-gem",
+            metric: "30%+",
+            metricLabel: "Online → Boutique",
+            summary: "Planned and managed Meta Ads end-to-end, driving online-to-offline conversion: over 30% of online-engaged customers converted into in-store visits at Diamond Plaza (HCMC) and T Place (Hanoi).",
+            tags: ["Meta Ads", "O2O Strategy", "Audience Segmentation"],
+            context: "Runway Vietnam is a luxury fashion retailer with boutiques at Diamond Plaza (HCMC) and T Place (Hanoi). The goal was to turn online engagement into in-store boutique visits.",
+            solution: [
+              "Planned and managed Meta Ads campaigns, owning campaign structure, audience segmentation, and budget pacing end-to-end."
+            ],
+            results: [
+              "Over 30% of online-engaged customers converted into in-store boutique visits (tracked via survey)."
+            ],
+            video: { type: "youtube", src: "" },   // VD: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+            link: "",                               // VD: "https://www.instagram.com/runwayvietnam"
+            linkLabel: "View live channel",
+            report: ""                              // VD: "assets/reports/runway-o2o-dashboard.pdf"
+          },
+          {
+            folder: "Media Planning",
+            session: "Campaign · Summer Sale",
+            desc: "Bottom-up digital plan: 148% of planned leads, Messaging CPL 14% below plan.",
+            title: "Summer Sale – Bottom-up Digital Plan",
+            client: "Global Link – Runway Vietnam · Jul 2026",
+            category: "Media Planning · O2O",
+            icon: "fa-solid fa-chart-pie",
+            metric: "148%",
+            metricLabel: "Leads vs plan",
+            summary: "Built a bottom-up digital plan for the Summer Sale (up to 90% off) with one KPI: new customers walking into the boutiques. Worked backwards from store visits to bookings, leads and budget, then ran Meta Ads in 4 phases. Delivered 148% of planned leads with Messaging CPL 14% below plan.",
+            tags: ["Media Planning", "Meta Ads", "Bottom-up Budgeting", "O2O", "KOL/KOC"],
+            context: "Runway Vietnam ran a short Summer Sale (up to 90% off) at its Diamond Plaza (HCMC) and T Place (Hanoi) boutiques. The main KPI was not online sales but NEW customers visiting the store, so the plan had to connect ad spend to real foot traffic, using leads → bookings → show-ups as the intermediate KPIs.",
+            solution: [
+              "Bottom-up budgeting: started from the store-visit KPI, added an 85% attainment buffer, then worked backwards through show-up rate, booking rate, qualified lead rate and new-customer share to get the leads needed and the paid budget (target CPL + 10% buffer).",
+              "Split new-customer sources: KOL/KOC store codes (~60%), paid ads (~20%), VIP referral (~13%) and organic walk-ins (~7%), so each channel had its own target and could be measured.",
+              "4-phase rollout: Teasing → Countdown (geo-radius DIR + Spark KOC, single CTA: inbox Zalo & book a store visit) → Launch (read CPL, booking and show-up rate on day 4, shift budget to winners, turn on RET with last-call urgency) → Final Push (calls & Messenger to confirm bookings).",
+              "Audience: geo-radius 10–15 km around each boutique, age 28–45, luxury and high-income interests; RET pool (video 75%+, engagers, booked-but-not-visited) used to remind people and reduce no-shows.",
+              "Built a performance report by objective and by creative to compare plan vs actual."
+            ],
+            results: [
+              "Leads reached 148% of plan; reach 257% and engagement 307% of plan.",
+              "Messaging campaign CPL came in 14% below plan; video cost per view 44% below plan.",
+              "Spend ran at 129% of plan while leads reached 148%, so leads grew faster than spend."
+            ],
+            plan: {
+              note: "Budget, reach, leads and customer numbers are confidential and hidden. Only the method, ratios and % vs. plan are shown.",
+              funnel: [
+                { label: "KPI: new customers visiting the store", rule: "Main KPI", value: "" },
+                { label: "Planned new customers", rule: "KPI ÷ 85% attainment", value: "" },
+                { label: "Bookings needed", rule: "÷ 65% show-up rate", value: "" },
+                { label: "Qualified leads needed", rule: "÷ 60% qualified → booking", value: "" },
+                { label: "New-customer leads from ads", rule: "÷ 35% qualified lead rate", value: "" },
+                { label: "Total ad leads needed", rule: "÷ 85% leads are new (CRM excluded)", value: "" },
+                { label: "Paid ads budget", rule: "× target CPL + 10% buffer", value: "" }
+              ],
+              phases: [
+                { name: "Teasing", days: "Day −3 → 0", alloc: 30, text: "Awareness of the sale date, build interest pool" },
+                { name: "Countdown", days: "N−2 & N−1", alloc: 40, text: "Geo-radius DIR + Spark KOC, CTA: inbox Zalo & book a visit" },
+                { name: "Launch", days: "3 sale days", alloc: 30, text: "Read CPL, booking & show-up; scale winners; RET last-call" },
+                { name: "Final Push", days: "N+1 & N+2", alloc: 0, text: "Calls & Messenger, after-sale care (no ads budget)" }
+              ],
+              allocations: [
+                { title: "New-customer source mix", items: [
+                  { label: "KOL/KOC (store codes)", pct: 60.2 }, { label: "Paid ads", pct: 20.3 },
+                  { label: "VIP referral", pct: 12.7 }, { label: "Organic / walk-in", pct: 6.8 } ] },
+                { title: "Budget by objective (Meta)", items: [
+                  { label: "Messaging / Lead-gen", pct: 70 }, { label: "Engagement", pct: 20 }, { label: "Video view", pct: 10 } ] },
+                { title: "Budget by audience", items: [
+                  { label: "DIR – cold, geo 10–15 km", pct: 95 }, { label: "RET – warm (from this campaign)", pct: 5 },
+                  { label: "LAL – test", pct: 0 } ] }
+              ],
+              assumptions: [
+                { metric: "Qualified lead rate (Meta)", benchmark: "30% – 50%", input: "35%", position: "Mid" },
+                { metric: "Show-up rate (booking → store)", benchmark: "48% – 65%", input: "65%", position: "High" },
+                { metric: "% leads that are new customers", benchmark: "80% – 90%", input: "85%", position: "Mid" },
+                { metric: "Purchase rate of new customers in store", benchmark: "40% – 60%", input: "50%", position: "Mid" },
+                { metric: "CTR Meta – Messaging", benchmark: "1.1% – 2.2%", input: "1.4%", position: "High" },
+                { metric: "Frequency (blended)", benchmark: "2 – 4", input: "3", position: "Mid" },
+                { metric: "View rate 3s (15s video)", benchmark: "25% – 45%", input: "35%", position: "Mid" },
+                { metric: "CPM Meta – Messaging", benchmark: "", input: "", position: "Mid" }
+              ],
+              kpis: [
+                { value: "148%", label: "Leads vs plan", note: "Actual leads ÷ planned leads", good: true },
+                { value: "257%", label: "Reach vs plan", note: "Geo-radius luxury audience", good: true },
+                { value: "307%", label: "Engagement vs plan", note: "Engagement campaign over-delivered", good: true },
+                { value: "−14%", label: "Messaging CPL vs plan", note: "Main lead campaign, cheaper than target", good: true },
+                { value: "−44%", label: "Cost per view vs plan", note: "Video view campaign", good: true },
+                { value: "129%", label: "Spend vs plan", note: "Leads grew faster than spend (148% vs 129%)", good: false }
+              ],
+              learnings: [
+                "By format in the Messaging campaign, Carousel had the lowest CPL; Album CPL was ~50% higher, so budget should move to Carousel/Single earlier.",
+                "Engagement and video campaigns over-delivered reach but brought almost no direct leads, which pushed the blended CPL ~25% above plan. Next time: keep them small for warm-up and put more of the budget into Messaging."
+              ]
+            },
+            // Ảnh plan gốc — số liệu bảo mật ĐÃ ĐƯỢC LÀM MỜ trước khi đưa vào thư mục assets/reports
+            gallery: [
+              { src: "assets/reports/summer-sale-plan-1-bottom-up.png", caption: "Bottom-up engine: KPI → leads → budget" },
+              { src: "assets/reports/summer-sale-plan-2-phases.png", caption: "Overall strategy by phase" },
+              { src: "assets/reports/summer-sale-plan-3-channel.png", caption: "Breakdown by channel × objective" },
+              { src: "assets/reports/summer-sale-plan-4-audience.png", caption: "Breakdown by audience (geo-radius)" },
+              { src: "assets/reports/summer-sale-plan-5-timeline.png", caption: "Breakdown by timeline" },
+              { src: "assets/reports/summer-sale-plan-6-hypothesis.png", caption: "Hypothesis & benchmark" },
+              { src: "assets/reports/summer-sale-report-plan-vs-actual.png", caption: "Report: plan vs actual" }
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View campaign",
+            report: "assets/reports/summer-sale-report-plan-vs-actual.png"
+          },
+          {
+            folder: "KOL/KOC & Agency",
+            session: "Influencer Marketing",
+            desc: "Reviewing agency proposals and planning KOL/KOC as a store-traffic source.",
+            title: "KOL/KOC & Agency Coordination",
+            client: "Global Link – Runway Vietnam · 2026 – Now",
+            category: "KOL/KOC · Agency",
+            icon: "fa-solid fa-users-viewfinder",
+            metric: "~60%",
+            metricLabel: "Planned new-customer share",
+            summary: "Reviewed and approved agency proposals for KOL/KOC booking campaigns, and planned KOL/KOC store codes as a source of new customers for the Summer Sale.",
+            tags: ["KOL/KOC", "Agency Management", "O2O"],
+            context: "Runway Vietnam books KOL/KOC campaigns through agencies. Proposals needed to be reviewed and approved together with the in-house team.",
+            solution: [
+              "Partnered with the in-house team to review and approve agency proposals for KOL/KOC booking campaigns.",
+              "In the Summer Sale plan, assigned KOL/KOC store codes as the largest planned source of new customers (~60%), so the channel had its own target and could be measured.",
+              "Planned Spark KOC in the Countdown phase with a single CTA: inbox Zalo and book a store visit."
+            ],
+            results: [],                            // Chưa có số liệu KOL/KOC thực tế
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View campaign",
+            report: ""
+          },
+          {
+            folder: "Reporting & Team Leadership",
+            session: "Management",
+            desc: "Monthly reports for the CEO and leading a 5-person marketing team.",
+            title: "Performance Reporting & Team Leadership",
+            client: "Global Link – Runway Vietnam · 2026 – Now",
+            category: "Reporting · Leadership",
+            icon: "fa-solid fa-chart-line",
+            metric: "5",
+            metricLabel: "People in the team",
+            summary: "Delivered monthly performance reports for the CEO and management, and led a 5-person marketing team one month after joining.",
+            tags: ["Performance Reporting", "Looker Studio", "Leadership"],
+            context: "The CEO and management needed clear visibility of marketing performance.",
+            solution: [
+              "Built and delivered monthly performance reports for the CEO and management, covering reach, traffic, leads, conversion, revenue, and ad spend.",
+              "Led a 5-person marketing team at the CEO’s request, one month after joining."
+            ],
+            results: [
+              "Monthly reporting gave management a single view of reach, leads, revenue and ad spend."
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View details",
+            report: ""
+          }
+        ]
       },
       {
         title: "Afterglow Sky Bar – Paid Social Turnaround",
