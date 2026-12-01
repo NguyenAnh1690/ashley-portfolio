@@ -1287,10 +1287,61 @@
                   Để "" nếu chưa có file.
          images : (TUỲ CHỌN) Nhiều ảnh trong 1 ô: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                   Vẫn phải điền "file" (1 ảnh đại diện) để ô không bị làm mờ.
+         caseStudy : (TUỲ CHỌN) Bài phân tích hiện trong popup: { title, note, table, blocks }.
+                  Có caseStudy thì ô không bị làm mờ, kể cả khi chưa có "file".
+                  Khi điền "file", popup tự hiện thêm nút "View certificate".
        Muốn thêm ô mới: copy 1 khối { ... }, dán thêm vào cuối mảng (nhớ dấu phẩy).
        ------------------------------------------------------------------ */
     const certificatesData = [
-      { title: "Data for Marketer", issuer: "Career Prep (Hung Luu)", year: "2026", kind: "certificate", icon: "fa-solid fa-database", file: "" },
+      { title: "Data for Marketer", issuer: "Career Prep (Hung Luu)", year: "2026", kind: "certificate", icon: "fa-solid fa-database", file: "",
+        // Case study bài tập khoá học (dữ liệu giả định của khoá – không phải khách hàng thật)
+        caseStudy: {
+          title: "Data-Driven Case Study – HealthyGo: why did new users drop 54%?",
+          note: "Course exercise on a practice dataset. Root causes are hypotheses to validate; recovery figures are projections, not achieved results.",
+          table: {
+            title: "The data (Ads + Firebase)",
+            head: ["Metric", "Aug", "Sep", "Oct", "Oct vs Sep"],
+            rows: [
+              ["Total UA budget (VND)", "300M", "300M", "300M", "0%"],
+              ["– Facebook", "150M", "150M", "150M", "0%"],
+              ["– TikTok", "100M", "100M", "100M", "0%"],
+              ["App installs", "15,000", "16,200", "12,500", "↓23%"],
+              ["Install → open app", "92%", "91%", "88%", "↓3pp"],
+              ["Open app → register", "65%", "62%", "38%", "↓24pp"],
+              ["NRU (new registered users)", "8,970", "9,150", "4,180", "↓54%"],
+              ["CPI (cost per install)", "20K", "18.5K", "24K", "↑30%"],
+              ["CPU (cost per registered user)", "33K", "33K", "72K", "↑118%"],
+              ["Day-1 retention", "42%", "40%", "28%", "↓12pp"],
+              ["First order (7 days)", "35%", "33%", "15%", "↓18pp"],
+              ["Facebook CTR", "1.6%", "1.5%", "0.9%", "↓40%"],
+              ["Facebook frequency", "2.8", "3.0", "5.5", "↑83%"]
+            ]
+          },
+          blocks: [
+            { icon: "fa-solid fa-compass", title: "The question", text: "HealthyGo is a healthy-food ordering app in HCMC running user acquisition on Facebook, TikTok and Google. Budget was flat, yet new registered users (NRU) fell from 9,150 to 4,180 in October. Why, and what should be done?" },
+            { icon: "fa-solid fa-filter", title: "1. Find the outliers in the funnel", text: "NRU = Installs × (Install → Open) × (Open → Register). Two drops stand out:", list: [
+              "Upstream – Installs ↓23%: fewer people download the app.",
+              "Main driver – Open → Register ↓24pp (62% → 38%): people download the app but do not register."
+            ] },
+            { icon: "fa-solid fa-calculator", title: "2. Size each driver", list: [
+              "If conversion rates had stayed at September levels: 12,500 × 91% × 62% = 7,052 NRU. Fewer installs alone explain about 2,098 lost users.",
+              "Actual NRU was 4,180, so weaker conversion cost about 2,872 more users – the larger part of the loss."
+            ] },
+            { icon: "fa-solid fa-sitemap", title: "3. Break down causes (MECE)", list: [
+              "Installs = Budget × CTR × CR (click → install). Signals: frequency ↑83%, CTR ↓40%, CPI ↑30% → creative fatigue and traffic quality. Priority: high.",
+              "Open → Register = onboarding UX, app performance, offer/value, traffic quality. Signals: Day-1 retention 40% → 28% and first order 33% → 15% → weaker user experience or less relevant audience. Priority: high."
+            ] },
+            { icon: "fa-solid fa-magnifying-glass", title: "4. 5 Whys – root causes to validate", list: [
+              "Acquisition: CTR fell ← frequency reached 5.5 ← the same creatives likely ran since August ← no creative calendar or frequency alert. Validate with: weekly frequency, creative launch dates and team interviews.",
+              "Onboarding: registration fell ← the flow likely changed or broke in October ← a release was not A/B tested ← no mandatory onboarding test before release. Validate with: release log and step-by-step funnel drop-off."
+            ] },
+            { icon: "fa-solid fa-flask", title: "5. Hypotheses & projected impact", result: true, list: [
+              "H1 – Fix onboarding: if we audit the drop-off step and fix the flow or revert to the September version, Open → Register recovers from 38% to at least 55% within 2 weeks. Projected NRU: 12,500 × 88% × 55% = 6,050 (+45%).",
+              "H2 – Fix creative fatigue: if we refresh Facebook creatives (at least 2 new sets), keep frequency at 3.5 or below and exclude existing installers, CTR recovers to at least 1.4% and installs to at least 14,000/month within 3 weeks.",
+              "H1 + H2: 14,000 × 90% × 55% = 6,930 NRU (+66% vs October) – about 76% of the September level (9,150), so a further lever is still needed for full recovery."
+            ] }
+          ]
+        } },
       { title: "Mega Digital Marketing Course A-Z", issuer: "Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-award", file: "" },
       { title: "Business Fundamental: Marketing Strategy", issuer: "365 Careers · Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-chess", file: "" },
       { title: "Marketing Analytics For Beginner", issuer: "Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-chart-simple", file: "" },
@@ -1388,13 +1439,15 @@
     /* ---------- Render Credentials ---------- */
     function renderCredentials() {
       $("#credGrid").innerHTML = certificatesData.map((c, i) => `
-        <button class="cred-card reveal ${c.kind === "proof" ? "is-proof" : ""} ${c.file ? "" : "is-empty"}" data-cred="${i}" data-kind="${esc(c.kind)}">
+        <button class="cred-card reveal ${c.kind === "proof" ? "is-proof" : ""} ${c.file || c.caseStudy ? "" : "is-empty"}" data-cred="${i}" data-kind="${esc(c.kind)}">
           <span class="cred-icon"><i class="${esc(c.icon)}"></i></span>
           <span>
             <span class="cred-title">${esc(c.title)}</span>
             <span class="cred-meta">${esc(c.issuer)}</span><br />
             ${c.year ? `<span class="cred-year">${esc(c.year)}</span>` : `<span class="cred-year">Dashboard / Report</span>`}
-            <span class="cred-action">${c.file
+            <span class="cred-action">${c.caseStudy
+              ? `<i class="fa-solid fa-magnifying-glass-chart"></i> View case study`
+              : c.file
               ? `<i class="fa-solid fa-eye"></i> View file`
               : `<i class="fa-regular fa-clock"></i> File coming soon`}</span>
           </span>
@@ -1559,12 +1612,37 @@
       openModal($("#projectModal"), trigger);
     }
 
+    /* ---------- Case study trong ô chứng chỉ ---------- */
+    function caseStudyHTML(cs) {
+      const arr = v => Array.isArray(v) ? v : [];
+      const block = b => `<div class="csr-block ${b.result ? "result" : ""}">
+        <h4><i class="${esc(b.icon || "fa-solid fa-circle")}"></i> ${esc(b.title)}</h4>
+        ${b.text ? `<p>${esc(b.text)}</p>` : ""}
+        ${arr(b.list).length ? `<ul>${arr(b.list).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`;
+      const t = cs.table;
+      const table = t ? `<div class="plan-sec"><h5><i class="fa-solid fa-table"></i> ${esc(t.title)}</h5>
+        <div class="plan-table-wrap"><table class="plan-table">
+          <thead><tr>${arr(t.head).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${arr(t.rows).map(r => `<tr>${r.map((v, i) => `<td>${i === r.length - 1 ? `<b>${esc(v)}</b>` : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div></div>` : "";
+      const [first, ...rest] = arr(cs.blocks);
+      return `<h4 class="media-title"><i class="fa-solid fa-magnifying-glass-chart"></i> ${esc(cs.title)}</h4>
+        ${cs.note ? `<div class="plan-note"><i class="fa-solid fa-circle-info"></i><span>${esc(cs.note)}</span></div>` : ""}
+        ${first ? `<div class="csr">${block(first)}</div>` : ""}
+        ${table}
+        <div class="csr">${rest.map(block).join("")}</div>`;
+    }
+
     /* ---------- Preview modal (PDF / ảnh) ---------- */
     function openPreview(item, trigger) {
       $("#pvTitle").textContent = item.title;
       $("#pvSub").textContent = [item.issuer, item.year].filter(Boolean).join(" · ");
       const body = $("#pvBody"), foot = $("#pvFoot");
-      if (!item.file) {
+      if (item.caseStudy) {
+        body.innerHTML = caseStudyHTML(item.caseStudy);
+        foot.innerHTML = (item.file ? `<a class="btn btn-accent btn-sm" href="${esc(fileUrl(item.file))}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> View certificate</a>` : "")
+          + `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
+      } else if (!item.file) {
         body.innerHTML = `<div class="empty-media" style="aspect-ratio:auto;min-height:280px">
           <i class="fa-regular fa-file"></i><div>File coming soon.</div>
           <code>file: "assets/certificates/ten-file.pdf"</code></div>`;
