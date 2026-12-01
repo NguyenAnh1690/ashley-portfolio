@@ -978,6 +978,7 @@
                      Có scopes thì thẻ ngoài không cần context / solution / results.
          gallery   : (TUỲ CHỌN) Ảnh minh hoạ trong popup: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                      Nhớ LÀM MỜ số liệu bảo mật trên ảnh trước khi thêm.
+                     Tuỳ chọn galleryTitle / galleryNote để đổi tiêu đề và ghi chú của khối ảnh.
        ------------------------------------------------------------------ */
     const projectsData = [
       // ===== RUNWAY: 1 thẻ, bên trong mỗi khối { } của "scopes" = 1 THƯ MỤC theo scope công việc =====
@@ -1240,6 +1241,13 @@
               "Use one communication thread for both: design philosophy (TOFU) → made-to-measure process (MOFU) → client stories and one-of-a-kind reveals (BOFU)."
             ],
             results: [],                            // Chưa có số liệu → tự hiện "Results will be updated soon." Điền: ["Kết quả 1", "Kết quả 2"]
+            // Ảnh hành trình khách hàng (không có số liệu bảo mật)
+            galleryTitle: "Customer Journey",
+            galleryNote: "Original strategy boards in Vietnamese. Click an image to enlarge.",
+            gallery: [
+              { src: "assets/reports/le-ngoc-lam-customer-journey-map.png", caption: "Customer journey map: actions, touchpoints, emotions" },
+              { src: "assets/reports/le-ngoc-lam-customer-journey-funnel.png", caption: "Customer journey × sales funnel: content and friction by stage" }
+            ],
             video: { type: "youtube", src: "" },
             link: "",
             linkLabel: "View details",
@@ -1755,12 +1763,12 @@
     }
 
     /* ---------- Gallery ảnh trong popup case study ---------- */
-    function galleryHTML(gallery) {
+    function galleryHTML(gallery, title, note) {
       const items = (Array.isArray(gallery) ? gallery : []).filter(g => g && g.src);
       if (!items.length) return "";
       return `<div class="plan">
-        <h4 class="media-title"><i class="fa-solid fa-images"></i> Plan &amp; Report Screenshots</h4>
-        <div class="plan-note"><i class="fa-solid fa-lock"></i><span>Confidential figures are blurred. Click an image to enlarge.</span></div>
+        <h4 class="media-title"><i class="fa-solid fa-images"></i> ${esc(title || "Plan & Report Screenshots")}</h4>
+        <div class="plan-note"><i class="fa-solid ${note ? "fa-circle-info" : "fa-lock"}"></i><span>${esc(note || "Confidential figures are blurred. Click an image to enlarge.")}</span></div>
         <div class="gallery">${items.map((g, i) => `
           <button class="gallery-item" data-gallery="${(gallery || []).indexOf(g)}" aria-label="Enlarge: ${esc(g.caption || "")}">
             <img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || "")}" loading="lazy" />
@@ -1810,7 +1818,7 @@
           <div class="csr-block result"><h4><i class="fa-solid fa-trophy"></i> Results</h4>${p.results && p.results.length ? `<ul>${p.results.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : `<p>Results will be updated soon.</p>`}</div>
         </div>
         ${planHTML(p.plan)}
-        ${galleryHTML(p.gallery)}
+        ${galleryHTML(p.gallery, p.galleryTitle, p.galleryNote)}
         <div class="tags" style="margin-top:0">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h4 class="media-title"><i class="fa-solid fa-circle-play"></i> Demo Video</h4>
         ${videoHTML(p.video)}`;
