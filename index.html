@@ -547,6 +547,10 @@
     .preview-frame { width: 100%; height: 72vh; height: 72dvh; border: 0; border-radius: var(--radius-sm); background: var(--surface-2); }
     .preview-img { max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: var(--radius-sm); }
     .preview-body { padding: 16px; }
+    .preview-figure { margin: 0 0 24px; }
+    .preview-figure:last-child { margin-bottom: 0; }
+    .preview-figure figcaption { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .preview-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 
     /* Toast */
     .toast {
@@ -961,7 +965,6 @@
                      Các phần: note, comparison[] (trước/sau), funnel[], phases[], allocations[], assumptions[], kpis[], learnings[]
          gallery   : (TUỲ CHỌN) Ảnh minh hoạ trong popup: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                      Nhớ LÀM MỜ số liệu bảo mật trên ảnh trước khi thêm.
-         galleryNote: (TUỲ CHỌN) Dòng ghi chú trên thư viện ảnh. Không có → "Confidential figures are blurred..."
        ------------------------------------------------------------------ */
     const projectsData = [
       {
@@ -1190,39 +1193,6 @@
         report: ""
       },
       {
-        title: "CRM – RFM Customer Segmentation",
-        client: "Practice project · Sample dataset",
-        category: "RFM · Practice",
-        icon: "fa-solid fa-users-viewfinder",
-        metric: "90.5%",
-        metricLabel: "Revenue · Champions",
-        summary: "Hands-on RFM exercise in spreadsheets: turned 617 raw transactions from 150 customers into RFM scores and customer segments, with a recommended CRM action for each segment.",
-        tags: ["CRM", "RFM Model", "Pivot Table", "Segmentation"],
-        context: "Practice dataset of 617 transactions from 150 unique customers (Oct 2023 – Mar 2024, analysis date 31/03/2024). The goal was to find out which customers drive revenue, which are slipping away, and what CRM action fits each group.",
-        solution: [
-          "Calculated Recency, Frequency and Monetary for each customer from the raw transactions.",
-          "Scored R, F and M from 1 to 5 and combined them into an RFM score to assign a segment.",
-          "Summarised segments by customers, average R/F/M and revenue, and visualised them in a bubble chart.",
-          "Recommended an action for each segment, e.g. exclusive access for Champions, win-back with a personalized 15% discount for At Risk, low-cost reactivation for Hibernating."
-        ],
-        results: [
-          "Champions are 33.3% of customers (50 of 150) but bring in 90.5% of revenue: retention is the top priority.",
-          "Loyal customers are 16.7% of the base and 4.2% of revenue: the group to move up through loyalty tiers, referral and upsell.",
-          "At Risk and Hibernating are 28% of customers but only 3.1% of revenue: best served by targeted win-back and low-cost channels."
-        ],
-        // Bài tập trên dữ liệu mẫu – ảnh KHÔNG cần làm mờ
-        galleryNote: "Practice data, shown in full. Click an image to enlarge.",
-        gallery: [
-          { src: "assets/reports/rfm-practice-1-raw-transactions.png", caption: "Step 1 – Raw transactions" },
-          { src: "assets/reports/rfm-practice-2-rfm-scoring.png", caption: "Step 2 – RFM scoring per customer" },
-          { src: "assets/reports/rfm-practice-3-segments.png", caption: "Step 3 – Segments, actions & bubble chart" }
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View spreadsheet",
-        report: "assets/reports/rfm-practice-3-segments.png"
-      },
-      {
         title: "AI-Powered Ads Reporting Dashboard",
         client: "Le Ngoc Lam",
         category: "AI · Marketing Automation",
@@ -1315,6 +1285,8 @@
          file   : Đường dẫn file, hỗ trợ .pdf / .jpg / .jpeg / .png / .webp
                   VD: "assets/certificates/google-digital-marketing.pdf"
                   Để "" nếu chưa có file.
+         images : (TUỲ CHỌN) Nhiều ảnh trong 1 ô: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
+                  Vẫn phải điền "file" (1 ảnh đại diện) để ô không bị làm mờ.
        Muốn thêm ô mới: copy 1 khối { ... }, dán thêm vào cuối mảng (nhớ dấu phẩy).
        ------------------------------------------------------------------ */
     const certificatesData = [
@@ -1328,7 +1300,14 @@
       // ---- Ô bằng chứng Dashboard / Báo cáo (đổi tên & gắn file thật) ----
       { title: "Looker Studio Dashboard – O2O Tracking", issuer: "Runway Vietnam", year: "", kind: "proof", icon: "fa-solid fa-gauge-high", file: "" },
       { title: "Paid Media Performance Report (ROAS)", issuer: "Multi-brand · Meta / TikTok / Google", year: "", kind: "proof", icon: "fa-solid fa-file-invoice-dollar", file: "" },
-      { title: "CRM & RFM Report (CLV:CAC)", issuer: "Retention System", year: "", kind: "proof", icon: "fa-solid fa-file-lines", file: "" }
+      // Bài tập trên dữ liệu mẫu – ảnh KHÔNG cần làm mờ
+      { title: "CRM & RFM Report", issuer: "Customer Segmentation · Practice dataset", year: "", kind: "proof", icon: "fa-solid fa-file-lines",
+        file: "assets/reports/rfm-practice-3-segments.png",
+        images: [
+          { src: "assets/reports/rfm-practice-1-raw-transactions.png", caption: "Step 1 – Raw transactions" },
+          { src: "assets/reports/rfm-practice-2-rfm-scoring.png", caption: "Step 2 – RFM scoring per customer" },
+          { src: "assets/reports/rfm-practice-3-segments.png", caption: "Step 3 – Segments, recommended actions & bubble chart" }
+        ] }
     ];
 
     /* ==================================================================
@@ -1526,12 +1505,12 @@
     }
 
     /* ---------- Gallery ảnh trong popup case study ---------- */
-    function galleryHTML(gallery, note) {
+    function galleryHTML(gallery) {
       const items = (Array.isArray(gallery) ? gallery : []).filter(g => g && g.src);
       if (!items.length) return "";
       return `<div class="plan">
         <h4 class="media-title"><i class="fa-solid fa-images"></i> Plan &amp; Report Screenshots</h4>
-        <div class="plan-note"><i class="fa-solid ${note ? "fa-circle-info" : "fa-lock"}"></i><span>${esc(note || "Confidential figures are blurred. Click an image to enlarge.")}</span></div>
+        <div class="plan-note"><i class="fa-solid fa-lock"></i><span>Confidential figures are blurred. Click an image to enlarge.</span></div>
         <div class="gallery">${items.map((g, i) => `
           <button class="gallery-item" data-gallery="${(gallery || []).indexOf(g)}" aria-label="Enlarge: ${esc(g.caption || "")}">
             <img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || "")}" loading="lazy" />
@@ -1553,7 +1532,7 @@
           <div class="csr-block result"><h4><i class="fa-solid fa-trophy"></i> Results</h4><ul>${p.results.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
         </div>
         ${planHTML(p.plan)}
-        ${galleryHTML(p.gallery, p.galleryNote)}
+        ${galleryHTML(p.gallery)}
         <div class="tags" style="margin-top:0">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h4 class="media-title"><i class="fa-solid fa-circle-play"></i> Demo Video</h4>
         ${videoHTML(p.video)}`;
@@ -1589,6 +1568,13 @@
         body.innerHTML = `<div class="empty-media" style="aspect-ratio:auto;min-height:280px">
           <i class="fa-regular fa-file"></i><div>File coming soon.</div>
           <code>file: "assets/certificates/ten-file.pdf"</code></div>`;
+        foot.innerHTML = `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
+      } else if (Array.isArray(item.images) && item.images.length) {
+        body.innerHTML = item.images.map(g => `
+          <figure class="preview-figure">
+            <figcaption>${esc(g.caption || "")}</figcaption>
+            <a href="${esc(fileUrl(g.src))}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || item.title)}" /></a>
+          </figure>`).join("");
         foot.innerHTML = `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
       } else {
         const url = fileUrl(item.file);
