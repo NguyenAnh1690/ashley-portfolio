@@ -958,8 +958,9 @@
          summary   : Mô tả ngắn trên thẻ
          tags      : Mảng các tag
          context   : BỐI CẢNH (hiển thị trong popup)
+         problem   : (TUỲ CHỌN) VẤN ĐỀ — mảng các ý. Bỏ trống/không có → không hiện.
          solution  : GIẢI PHÁP — mảng các ý
-         results   : KẾT QUẢ — mảng các ý
+         results   : KẾT QUẢ — mảng các ý. Để [] nếu chưa có → hiện "Results will be updated soon."
          video     : { type: "youtube" | "mp4", src: "..." }
                      - YouTube: dán link bình thường, VD "https://www.youtube.com/watch?v=XXXXXXXXXXX"
                        hoặc "https://youtu.be/XXXXXXXXXXX" (code tự chuyển sang dạng nhúng)
@@ -1152,6 +1153,38 @@
         link: "",
         linkLabel: "View page",
         report: "assets/reports/afterglow-report-2.png"
+      },
+      {
+        title: "Brand & Marketing Strategy for a Couture House",
+        client: "Le Ngoc Lam",
+        category: "Brand Strategy · Luxury Fashion",
+        icon: "fa-solid fa-chess-queen",
+        metric: "SAVE",
+        metricLabel: "Strategy framework",
+        summary: "Built a brand and marketing strategy for a Vietnamese luxury fashion house: market sizing, competitor analysis, one ownable positioning, audience priorities and a value-led growth model that puts existing customers first.",
+        tags: ["Brand Strategy", "Market Research", "TAM / SAM / SOM", "Positioning", "SAVE Model"],
+        context: "Le Ngoc Lam is a Vietnamese luxury fashion house known for made-to-measure evening gowns and hand-applied crystal embroidery, worn by beauty queens and artists. Vietnam's luxury fashion market was worth about USD 370.6M in 2024, growing over 6% a year (IMARC). Filtered by product, gender and the two largest cities, the serviceable market (SAM) is an estimated 20% of that. Most leading designers already own a clear territory, but none clearly owned evening gowns defined by crystal embroidery.",
+        // Khối "Problem" (tuỳ chọn) trong popup
+        problem: [
+          "Positioning was not yet distinct: customers loved the product, but felt closer to the designer personally than to the brand, and collections did not tell one shared story.",
+          "The made-to-measure process was almost invisible on digital, so customers had little reason to understand the premium.",
+          "Returning customers spent 44% more, making them the strongest growth lever, with room to do more.",
+          "TikTok and Pinterest were under-used in Vietnam, and international enquiries were lost to the language barrier.",
+          "Key question: how can the brand grow without competing on price?"
+        ],
+        solution: [
+          "Strategic choice: deepen the value of existing customers first, then expand.",
+          "Own one positioning: \"The Evening Gown Master\", the Vietnamese house for a woman's most important moments, backed by hand craftsmanship and a portfolio on international pageant stages. It is specific, hard to copy and can extend into ready-to-wear.",
+          "Prioritize audiences by occasion, social status and lifestyle: keep the core (beauty queens, artists, bespoke clients), then female entrepreneurs and executives aged 33–50 (short term), affluent women aged 28–38 (mid term) and the Vietnamese diaspora in Singapore, Paris and the US (long term).",
+          "Move from selling products to creating value with the SAVE model. Solution: a one-of-a-kind piece that expresses who she is. Access: a shorter path from discovery to consultation to order. Value: 1-1 consultation with the designer instead of price. Education: help customers understand what bespoke is and why it is worth it.",
+          "Build two growth engines: retention and referral in Vietnam, and customer-generated content spreading through diaspora communities abroad.",
+          "Use one communication thread for both: design philosophy (TOFU) → made-to-measure process (MOFU) → client stories and one-of-a-kind reveals (BOFU)."
+        ],
+        results: [],                            // Chưa có số liệu → tự hiện "Results will be updated soon." Điền: ["Kết quả 1", "Kết quả 2"]
+        video: { type: "youtube", src: "" },
+        link: "",
+        linkLabel: "View details",
+        report: ""
       },
       {
         title: "Multi-Brand Paid Acquisition",
@@ -1648,8 +1681,9 @@
       $("#pmBody").innerHTML = `
         <div class="csr">
           <div class="csr-block"><h4><i class="fa-solid fa-compass"></i> Context</h4><p>${esc(p.context)}</p></div>
+          ${p.problem && p.problem.length ? `<div class="csr-block"><h4><i class="fa-solid fa-circle-question"></i> Problem</h4><ul>${p.problem.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
           <div class="csr-block"><h4><i class="fa-solid fa-gears"></i> Approach</h4><ul>${p.solution.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
-          <div class="csr-block result"><h4><i class="fa-solid fa-trophy"></i> Results</h4><ul>${p.results.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+          <div class="csr-block result"><h4><i class="fa-solid fa-trophy"></i> Results</h4>${p.results && p.results.length ? `<ul>${p.results.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : `<p>Results will be updated soon.</p>`}</div>
         </div>
         ${planHTML(p.plan)}
         ${galleryHTML(p.gallery)}
