@@ -961,6 +961,7 @@
                      Các phần: note, comparison[] (trước/sau), funnel[], phases[], allocations[], assumptions[], kpis[], learnings[]
          gallery   : (TUỲ CHỌN) Ảnh minh hoạ trong popup: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                      Nhớ LÀM MỜ số liệu bảo mật trên ảnh trước khi thêm.
+         galleryNote: (TUỲ CHỌN) Dòng ghi chú trên thư viện ảnh. Không có → "Confidential figures are blurred..."
        ------------------------------------------------------------------ */
     const projectsData = [
       {
@@ -1187,6 +1188,39 @@
         link: "",
         linkLabel: "View details",
         report: ""
+      },
+      {
+        title: "CRM – RFM Customer Segmentation",
+        client: "Practice project · Sample dataset",
+        category: "RFM · Practice",
+        icon: "fa-solid fa-users-viewfinder",
+        metric: "90.5%",
+        metricLabel: "Revenue · Champions",
+        summary: "Hands-on RFM exercise in spreadsheets: turned 617 raw transactions from 150 customers into RFM scores and customer segments, with a recommended CRM action for each segment.",
+        tags: ["CRM", "RFM Model", "Pivot Table", "Segmentation"],
+        context: "Practice dataset of 617 transactions from 150 unique customers (Oct 2023 – Mar 2024, analysis date 31/03/2024). The goal was to find out which customers drive revenue, which are slipping away, and what CRM action fits each group.",
+        solution: [
+          "Calculated Recency, Frequency and Monetary for each customer from the raw transactions.",
+          "Scored R, F and M from 1 to 5 and combined them into an RFM score to assign a segment.",
+          "Summarised segments by customers, average R/F/M and revenue, and visualised them in a bubble chart.",
+          "Recommended an action for each segment, e.g. exclusive access for Champions, win-back with a personalized 15% discount for At Risk, low-cost reactivation for Hibernating."
+        ],
+        results: [
+          "Champions are 33.3% of customers (50 of 150) but bring in 90.5% of revenue: retention is the top priority.",
+          "Loyal customers are 16.7% of the base and 4.2% of revenue: the group to move up through loyalty tiers, referral and upsell.",
+          "At Risk and Hibernating are 28% of customers but only 3.1% of revenue: best served by targeted win-back and low-cost channels."
+        ],
+        // Bài tập trên dữ liệu mẫu – ảnh KHÔNG cần làm mờ
+        galleryNote: "Practice data, shown in full. Click an image to enlarge.",
+        gallery: [
+          { src: "assets/reports/rfm-practice-1-raw-transactions.png", caption: "Step 1 – Raw transactions" },
+          { src: "assets/reports/rfm-practice-2-rfm-scoring.png", caption: "Step 2 – RFM scoring per customer" },
+          { src: "assets/reports/rfm-practice-3-segments.png", caption: "Step 3 – Segments, actions & bubble chart" }
+        ],
+        video: { type: "youtube", src: "" },
+        link: "",
+        linkLabel: "View spreadsheet",
+        report: "assets/reports/rfm-practice-3-segments.png"
       },
       {
         title: "AI-Powered Ads Reporting Dashboard",
@@ -1492,12 +1526,12 @@
     }
 
     /* ---------- Gallery ảnh trong popup case study ---------- */
-    function galleryHTML(gallery) {
+    function galleryHTML(gallery, note) {
       const items = (Array.isArray(gallery) ? gallery : []).filter(g => g && g.src);
       if (!items.length) return "";
       return `<div class="plan">
         <h4 class="media-title"><i class="fa-solid fa-images"></i> Plan &amp; Report Screenshots</h4>
-        <div class="plan-note"><i class="fa-solid fa-lock"></i><span>Confidential figures are blurred. Click an image to enlarge.</span></div>
+        <div class="plan-note"><i class="fa-solid ${note ? "fa-circle-info" : "fa-lock"}"></i><span>${esc(note || "Confidential figures are blurred. Click an image to enlarge.")}</span></div>
         <div class="gallery">${items.map((g, i) => `
           <button class="gallery-item" data-gallery="${(gallery || []).indexOf(g)}" aria-label="Enlarge: ${esc(g.caption || "")}">
             <img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || "")}" loading="lazy" />
@@ -1519,7 +1553,7 @@
           <div class="csr-block result"><h4><i class="fa-solid fa-trophy"></i> Results</h4><ul>${p.results.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
         </div>
         ${planHTML(p.plan)}
-        ${galleryHTML(p.gallery)}
+        ${galleryHTML(p.gallery, p.galleryNote)}
         <div class="tags" style="margin-top:0">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h4 class="media-title"><i class="fa-solid fa-circle-play"></i> Demo Video</h4>
         ${videoHTML(p.video)}`;
