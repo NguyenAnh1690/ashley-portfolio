@@ -973,6 +973,9 @@
                      SỐ LIỆU BẢO MẬT (VNĐ, reach, leads, số khách...) KHÔNG ghi vào đây —
                      dùng value: "" để hiện ô khoá "Confidential". Chỉ ghi tỷ lệ / % so với plan.
                      Các phần: note, comparison[] (trước/sau), funnel[], phases[], allocations[], assumptions[], kpis[], learnings[]
+         scopes    : (TUỲ CHỌN) Gom nhiều case vào 1 thẻ, mỗi case là 1 THƯ MỤC trong popup.
+                     Mỗi khối có folder (tên thư mục), session (dòng nhỏ), desc (mô tả ngắn) + các trường case study như trên.
+                     Có scopes thì thẻ ngoài không cần context / solution / results.
          gallery   : (TUỲ CHỌN) Ảnh minh hoạ trong popup: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                      Nhớ LÀM MỜ số liệu bảo mật trên ảnh trước khi thêm.
        ------------------------------------------------------------------ */
@@ -1154,140 +1157,190 @@
         linkLabel: "View page",
         report: "assets/reports/afterglow-report-2.png"
       },
+      // ===== LE NGOC LAM: 1 thẻ, bên trong mỗi khối { } của "scopes" = 1 THƯ MỤC theo scope công việc =====
       {
-        title: "Brand & Marketing Strategy for a Couture House",
-        client: "Le Ngoc Lam",
-        category: "Brand Strategy · Luxury Fashion",
-        icon: "fa-solid fa-chess-queen",
-        metric: "SAVE",
-        metricLabel: "Strategy framework",
-        summary: "Built a brand and marketing strategy for a Vietnamese luxury fashion house: market sizing, competitor analysis, one ownable positioning, audience priorities and a value-led growth model that puts existing customers first.",
-        tags: ["Brand Strategy", "Market Research", "TAM / SAM / SOM", "Positioning", "SAVE Model"],
-        context: "Le Ngoc Lam is a Vietnamese luxury fashion house known for made-to-measure evening gowns and hand-applied crystal embroidery, worn by beauty queens and artists. Vietnam's luxury fashion market was worth about USD 370.6M in 2024, growing over 6% a year (IMARC). Filtered by product, gender and the two largest cities, the serviceable market (SAM) is an estimated 20% of that. Most leading designers already own a clear territory, but none clearly owned evening gowns defined by crystal embroidery.",
-        // Khối "Problem" (tuỳ chọn) trong popup
-        problem: [
-          "Positioning was not yet distinct: customers loved the product, but felt closer to the designer personally than to the brand, and collections did not tell one shared story.",
-          "The made-to-measure process was almost invisible on digital, so customers had little reason to understand the premium.",
-          "Returning customers spent 44% more, making them the strongest growth lever, with room to do more.",
-          "TikTok and Pinterest were under-used in Vietnam, and international enquiries were lost to the language barrier.",
-          "Key question: how can the brand grow without competing on price?"
-        ],
-        solution: [
-          "Strategic choice: deepen the value of existing customers first, then expand.",
-          "Own one positioning: \"The Evening Gown Master\", the Vietnamese house for a woman's most important moments, backed by hand craftsmanship and a portfolio on international pageant stages. It is specific, hard to copy and can extend into ready-to-wear.",
-          "Prioritize audiences by occasion, social status and lifestyle: keep the core (beauty queens, artists, bespoke clients), then female entrepreneurs and executives aged 33–50 (short term), affluent women aged 28–38 (mid term) and the Vietnamese diaspora in Singapore, Paris and the US (long term).",
-          "Move from selling products to creating value with the SAVE model. Solution: a one-of-a-kind piece that expresses who she is. Access: a shorter path from discovery to consultation to order. Value: 1-1 consultation with the designer instead of price. Education: help customers understand what bespoke is and why it is worth it.",
-          "Build two growth engines: retention and referral in Vietnam, and customer-generated content spreading through diaspora communities abroad.",
-          "Use one communication thread for both: design philosophy (TOFU) → made-to-measure process (MOFU) → client stories and one-of-a-kind reveals (BOFU)."
-        ],
-        results: [],                            // Chưa có số liệu → tự hiện "Results will be updated soon." Điền: ["Kết quả 1", "Kết quả 2"]
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View details",
-        report: ""
-      },
-      {
-        title: "Multi-Brand Paid Acquisition",
+        title: "Le Ngoc Lam – Integrated Marketing",
         client: "Le Ngoc Lam · 2022 – 2025",
-        category: "Paid Media · Multi-brand",
-        icon: "fa-solid fa-bullseye",
+        category: "Luxury Fashion · 6 Scopes",
+        icon: "fa-solid fa-folder-open",
         metric: "8–13:1",
         metricLabel: "ROAS",
-        summary: "Managed and scaled paid acquisition across Meta, TikTok and Google Ads for 3 brands simultaneously on a 100–150M VND monthly budget, sustaining ROAS of 8–13:1 through weekly A/B tests on hooks, formats and landing flows.",
-        tags: ["Meta Ads", "TikTok Ads", "Google Ads", "A/B Testing"],
-        context: "Three brands running paid acquisition at the same time across Meta, TikTok and Google Ads, with a monthly budget of 100–150M VND. The challenge was to scale spend while keeping return on ad spend high.",
-        solution: [
-          "Managed and scaled paid acquisition across Meta, TikTok, and Google Ads for 3 brands simultaneously.",
-          "Ran weekly A/B tests on hooks, formats, audiences and landing flows to lower CPA and lift CTR.",
-          "Led a team of 6 (2 freelance creatives, 3 sales, 1 content): set KPIs and ran weekly stand-ups."
-        ],
-        results: [
-          "Sustained ROAS of 8–13:1.",
-          "Scaled a 100–150M VND monthly budget across 3 brands at once."
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View campaign",
-        report: ""
-      },
-      {
-        title: "CRM & RFM Retention System",
-        client: "Le Ngoc Lam · 2022 – 2025",
-        category: "CRM · Retention",
-        icon: "fa-solid fa-arrows-rotate",
-        metric: "10.85",
-        metricLabel: "CLV : CAC",
-        summary: "Built a CRM & RFM retention funnel from scratch — audience segmentation, lifecycle automation and monthly Looker Studio dashboards — achieving a CLV:CAC ratio of 10.85.",
-        tags: ["CRM", "RFM Model", "Automation", "Looker Studio"],
-        context: "The business had no retention system in place, so growth depended mainly on paid acquisition. A retention funnel was needed to increase customer lifetime value.",
-        solution: [
-          "Segmented customers using the RFM model (Recency – Frequency – Monetary).",
-          "Built lifecycle automation for each customer segment.",
-          "Set up monthly Looker Studio dashboards to track CLV and CAC."
-        ],
-        results: [
-          "Achieved a CLV:CAC ratio of 10.85.",
-          "Retention funnel built from scratch and running."
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View details",
-        report: ""
-      },
-      {
-        title: "AI-Powered Ads Reporting Dashboard",
-        client: "Le Ngoc Lam",
-        category: "AI · Marketing Automation",
-        icon: "fa-solid fa-wand-magic-sparkles",
-        metric: "AI",
-        metricLabel: "Reporting",
-        summary: "Built an automated Facebook Ads reporting dashboard with Claude Code and Google Sheets, breaking performance down by brand, product, audience and creative, with an AI signal-analysis feature.",
-        tags: ["Claude Code", "Google Sheets", "Automation", "Meta Ads"],
-        context: "Facebook Ads performance across brands needed to be reviewed in one place, at campaign, ad set and ad level.",
-        solution: [
-          "Connected Google Sheets as the reporting data source and built the dashboard with Claude Code.",
-          "Added filters by campaign, ad set, ad and campaign objective.",
-          "Created breakdown views by brand, product, audience and audience × creative.",
-          "Added an AI signal-analysis feature inside the dashboard."
-        ],
-        results: [
-          "Reporting dashboard runs automatically and refreshes every 60 seconds.",
-          "Spend, messages, cost per message and purchases can be reviewed in a single view."
-        ],
-        // Ảnh đã CHE toàn bộ số liệu, tên brand, creative và tệp khách hàng
-        gallery: [
-          { src: "assets/reports/le-ngoc-lam-ai-dashboard.png", caption: "Dashboard overview" },
-          { src: "assets/reports/le-ngoc-lam-ai-breakdown-product-audience.png", caption: "Breakdown by product & audience" },
-          { src: "assets/reports/le-ngoc-lam-ai-breakdown-audience-creative.png", caption: "Breakdown by audience × creative" }
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",
-        linkLabel: "View dashboard",
-        report: "assets/reports/le-ngoc-lam-ai-dashboard.png"
-      },
-      {
-        title: "Founder Personal Branding & Shopee Launch",
-        client: "Le Ngoc Lam · 2022 – 2025",
-        category: "Organic Growth · E-commerce",
-        icon: "fa-brands fa-instagram",
-        metric: "145K",
-        metricLabel: "Followers in 6 months",
-        summary: "Directed performance creative strategy for the founder's personal branding — Instagram grew from 15K to 145K followers in 6 months. Launched a new Shopee store that hit 30M VND within 13 days from organic traffic alone.",
-        tags: ["Content Strategy", "Shopee", "Organic Growth"],
-        context: "The founder's personal brand was an opportunity to build a warm audience for the business, while a new Shopee store needed to start selling without relying on paid ads.",
-        solution: [
-          "Directed performance creative strategy for the founder's Instagram channel.",
-          "Used the growing audience as a warm-audience retargeting pool.",
-          "Launched a new Shopee store driven by organic traffic."
-        ],
-        results: [
-          "Instagram grew from 15K → 145K followers in 6 months.",
-          "New Shopee store hit 30M VND within 13 days from organic traffic alone."
-        ],
-        video: { type: "youtube", src: "" },
-        link: "",                               // VD: link Instagram của Founder / link shop Shopee
-        linkLabel: "View Instagram / Shopee",
-        report: ""
+        summary: "One luxury fashion house, six scopes of work: brand and marketing strategy, paid media across 3 brands (ROAS 8–13:1), CRM and retention (CLV:CAC 10.85), AI-powered reporting, content and personal branding (Instagram 15K to 145K in 6 months), and a Shopee launch.",
+        tags: ["Brand Strategy", "Paid Media", "CRM & Retention", "AI Reporting", "Content", "E-commerce"],
+        scopes: [
+          {
+            folder: "Brand & Marketing Strategy",
+            session: "Brand Strategy",
+            desc: "Market sizing, competitor analysis, positioning, audience priorities and the SAVE model.",
+            title: "Brand & Marketing Strategy for a Couture House",
+            client: "Le Ngoc Lam",
+            category: "Brand Strategy · Luxury Fashion",
+            icon: "fa-solid fa-chess-queen",
+            metric: "SAVE",
+            metricLabel: "Strategy framework",
+            summary: "Built a brand and marketing strategy for a Vietnamese luxury fashion house: market sizing, competitor analysis, one ownable positioning, audience priorities and a value-led growth model that puts existing customers first.",
+            tags: ["Brand Strategy", "Market Research", "TAM / SAM / SOM", "Positioning", "SAVE Model"],
+            context: "Le Ngoc Lam is a Vietnamese luxury fashion house known for made-to-measure evening gowns and hand-applied crystal embroidery, worn by beauty queens and artists. Vietnam's luxury fashion market was worth about USD 370.6M in 2024, growing over 6% a year (IMARC). Filtered by product, gender and the two largest cities, the serviceable market (SAM) is an estimated 20% of that. Most leading designers already own a clear territory, but none clearly owned evening gowns defined by crystal embroidery.",
+            // Khối "Problem" (tuỳ chọn) trong popup
+            problem: [
+              "Positioning was not yet distinct: customers loved the product, but felt closer to the designer personally than to the brand, and collections did not tell one shared story.",
+              "The made-to-measure process was almost invisible on digital, so customers had little reason to understand the premium.",
+              "Returning customers spent 44% more, making them the strongest growth lever, with room to do more.",
+              "TikTok and Pinterest were under-used in Vietnam, and international enquiries were lost to the language barrier.",
+              "Key question: how can the brand grow without competing on price?"
+            ],
+            solution: [
+              "Strategic choice: deepen the value of existing customers first, then expand.",
+              "Own one positioning: \"The Evening Gown Master\", the Vietnamese house for a woman's most important moments, backed by hand craftsmanship and a portfolio on international pageant stages. It is specific, hard to copy and can extend into ready-to-wear.",
+              "Prioritize audiences by occasion, social status and lifestyle: keep the core (beauty queens, artists, bespoke clients), then female entrepreneurs and executives aged 33–50 (short term), affluent women aged 28–38 (mid term) and the Vietnamese diaspora in Singapore, Paris and the US (long term).",
+              "Move from selling products to creating value with the SAVE model. Solution: a one-of-a-kind piece that expresses who she is. Access: a shorter path from discovery to consultation to order. Value: 1-1 consultation with the designer instead of price. Education: help customers understand what bespoke is and why it is worth it.",
+              "Build two growth engines: retention and referral in Vietnam, and customer-generated content spreading through diaspora communities abroad.",
+              "Use one communication thread for both: design philosophy (TOFU) → made-to-measure process (MOFU) → client stories and one-of-a-kind reveals (BOFU)."
+            ],
+            results: [],                            // Chưa có số liệu → tự hiện "Results will be updated soon." Điền: ["Kết quả 1", "Kết quả 2"]
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View details",
+            report: ""
+          },
+          {
+            folder: "Paid Media",
+            session: "Performance Marketing",
+            desc: "Meta, TikTok and Google Ads for 3 brands, sustaining ROAS of 8–13:1.",
+            title: "Multi-Brand Paid Acquisition",
+            client: "Le Ngoc Lam · 2022 – 2025",
+            category: "Paid Media · Multi-brand",
+            icon: "fa-solid fa-bullseye",
+            metric: "8–13:1",
+            metricLabel: "ROAS",
+            summary: "Managed and scaled paid acquisition across Meta, TikTok and Google Ads for 3 brands simultaneously on a 100–150M VND monthly budget, sustaining ROAS of 8–13:1 through weekly A/B tests on hooks, formats and landing flows.",
+            tags: ["Meta Ads", "TikTok Ads", "Google Ads", "A/B Testing"],
+            context: "Three brands running paid acquisition at the same time across Meta, TikTok and Google Ads, with a monthly budget of 100–150M VND. The challenge was to scale spend while keeping return on ad spend high.",
+            solution: [
+              "Managed and scaled paid acquisition across Meta, TikTok, and Google Ads for 3 brands simultaneously.",
+              "Ran weekly A/B tests on hooks, formats, audiences and landing flows to lower CPA and lift CTR.",
+              "Led a team of 6 (2 freelance creatives, 3 sales, 1 content): set KPIs and ran weekly stand-ups."
+            ],
+            results: [
+              "Sustained ROAS of 8–13:1.",
+              "Scaled a 100–150M VND monthly budget across 3 brands at once."
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View campaign",
+            report: ""
+          },
+          {
+            folder: "CRM & Retention",
+            session: "Customer Lifecycle",
+            desc: "RFM segmentation, lifecycle automation and CLV:CAC of 10.85.",
+            title: "CRM & RFM Retention System",
+            client: "Le Ngoc Lam · 2022 – 2025",
+            category: "CRM · Retention",
+            icon: "fa-solid fa-arrows-rotate",
+            metric: "10.85",
+            metricLabel: "CLV : CAC",
+            summary: "Built a CRM & RFM retention funnel from scratch — audience segmentation, lifecycle automation and monthly Looker Studio dashboards — achieving a CLV:CAC ratio of 10.85.",
+            tags: ["CRM", "RFM Model", "Automation", "Looker Studio"],
+            context: "The business had no retention system in place, so growth depended mainly on paid acquisition. A retention funnel was needed to increase customer lifetime value.",
+            solution: [
+              "Segmented customers using the RFM model (Recency – Frequency – Monetary).",
+              "Built lifecycle automation for each customer segment.",
+              "Set up monthly Looker Studio dashboards to track CLV and CAC."
+            ],
+            results: [
+              "Achieved a CLV:CAC ratio of 10.85.",
+              "Retention funnel built from scratch and running."
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View details",
+            report: ""
+          },
+          {
+            folder: "Reporting & AI Automation",
+            session: "Data & Automation",
+            desc: "Automated Facebook Ads dashboard with AI signal analysis.",
+            title: "AI-Powered Ads Reporting Dashboard",
+            client: "Le Ngoc Lam",
+            category: "AI · Marketing Automation",
+            icon: "fa-solid fa-wand-magic-sparkles",
+            metric: "AI",
+            metricLabel: "Reporting",
+            summary: "Built an automated Facebook Ads reporting dashboard with Claude Code and Google Sheets, breaking performance down by brand, product, audience and creative, with an AI signal-analysis feature.",
+            tags: ["Claude Code", "Google Sheets", "Automation", "Meta Ads"],
+            context: "Facebook Ads performance across brands needed to be reviewed in one place, at campaign, ad set and ad level.",
+            solution: [
+              "Connected Google Sheets as the reporting data source and built the dashboard with Claude Code.",
+              "Added filters by campaign, ad set, ad and campaign objective.",
+              "Created breakdown views by brand, product, audience and audience × creative.",
+              "Added an AI signal-analysis feature inside the dashboard."
+            ],
+            results: [
+              "Reporting dashboard runs automatically and refreshes every 60 seconds.",
+              "Spend, messages, cost per message and purchases can be reviewed in a single view."
+            ],
+            // Ảnh đã CHE toàn bộ số liệu, tên brand, creative và tệp khách hàng
+            gallery: [
+              { src: "assets/reports/le-ngoc-lam-ai-dashboard.png", caption: "Dashboard overview" },
+              { src: "assets/reports/le-ngoc-lam-ai-breakdown-product-audience.png", caption: "Breakdown by product & audience" },
+              { src: "assets/reports/le-ngoc-lam-ai-breakdown-audience-creative.png", caption: "Breakdown by audience × creative" }
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",
+            linkLabel: "View dashboard",
+            report: "assets/reports/le-ngoc-lam-ai-dashboard.png"
+          },
+          {
+            folder: "Content & Personal Branding",
+            session: "Organic Growth",
+            desc: "Founder's Instagram from 15K to 145K followers in 6 months.",
+            title: "Founder Personal Branding",
+            client: "Le Ngoc Lam · 2022 – 2025",
+            category: "Organic Growth",
+            icon: "fa-brands fa-instagram",
+            metric: "145K",
+            metricLabel: "Followers in 6 months",
+            summary: "Directed performance creative strategy for the founder's personal branding — Instagram grew from 15K to 145K followers in 6 months.",
+            tags: ["Content Strategy", "Personal Branding", "Organic Growth"],
+            context: "The founder's personal brand was an opportunity to build a warm audience for the business.",
+            solution: [
+              "Directed performance creative strategy for the founder's Instagram channel.",
+              "Used the growing audience as a warm-audience retargeting pool."
+            ],
+            results: [
+              "Instagram grew from 15K → 145K followers in 6 months."
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",                               // VD: link Instagram của Founder
+            linkLabel: "View Instagram",
+            report: ""
+          },
+          {
+            folder: "E-commerce",
+            session: "Marketplace Launch",
+            desc: "New Shopee store reaching 30M VND within 13 days from organic traffic.",
+            title: "Shopee Store Launch",
+            client: "Le Ngoc Lam · 2022 – 2025",
+            category: "E-commerce",
+            icon: "fa-solid fa-bag-shopping",
+            metric: "30M VND",
+            metricLabel: "Within 13 days",
+            summary: "Launched a new Shopee store that hit 30M VND within 13 days from organic traffic alone.",
+            tags: ["Shopee", "E-commerce", "Organic Growth"],
+            context: "A new Shopee store needed to start selling without relying on paid ads.",
+            solution: [
+              "Launched a new Shopee store driven by organic traffic."
+            ],
+            results: [
+              "New Shopee store hit 30M VND within 13 days from organic traffic alone."
+            ],
+            video: { type: "youtube", src: "" },
+            link: "",                               // VD: link shop Shopee
+            linkLabel: "View Shopee",
+            report: ""
+          }
+        ]
       },
       {
         title: "Agency Multi-Client Campaigns",
@@ -1529,7 +1582,9 @@
             <p>${esc(p.summary)}</p>
             <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
             <button class="btn btn-outline btn-sm" data-project="${i}">
-              <i class="fa-solid fa-magnifying-glass-chart"></i> View Details &amp; Evidence
+              ${p.scopes && p.scopes.length
+                ? `<i class="fa-solid fa-folder-open"></i> View ${p.scopes.length} Scopes of Work`
+                : `<i class="fa-solid fa-magnifying-glass-chart"></i> View Details &amp; Evidence`}
             </button>
           </div>
         </article>`).join("");
@@ -1675,6 +1730,33 @@
     /* ---------- Project modal ---------- */
     function openProject(i, trigger) {
       const p = projectsData[i];
+      if (p.scopes && p.scopes.length) renderScopeFolders(p, trigger);
+      else renderProject(p, trigger);
+      openModal($("#projectModal"), trigger);
+    }
+
+    /* Danh sách thư mục theo scope công việc; bấm 1 thư mục để mở, có nút quay lại */
+    function renderScopeFolders(p, trigger, focusIdx) {
+      const body = $("#pmBody");
+      $("#projectModal .modal-dialog").classList.remove("has-plan");
+      $("#pmTitle").textContent = p.title;
+      $("#pmClient").textContent = p.client;
+      body.innerHTML = `<div class="case-folders">${p.scopes.map((sc, i) => `
+        <button class="case-folder" data-scope="${i}">
+          <i class="fa-solid fa-folder"></i>
+          <span><span class="cf-session">${esc(sc.session || "")}</span>
+          <span class="cf-title">${esc(sc.folder || sc.title)}</span>
+          <span class="cf-desc">${esc(sc.desc || "")}</span></span>
+        </button>`).join("")}</div>`;
+      $("#pmFoot").innerHTML = `<button class="btn btn-outline btn-sm" id="pmClose"><i class="fa-solid fa-xmark"></i> Close</button>`;
+      $("#pmClose").addEventListener("click", () => closeModal($("#projectModal")));
+      body.scrollTop = 0;
+      $$("[data-scope]", body).forEach(b => b.addEventListener("click", () => renderProject(p.scopes[+b.dataset.scope], trigger, p, +b.dataset.scope)));
+      if (focusIdx != null) $(`[data-scope="${focusIdx}"]`, body).focus();
+    }
+
+    /* Nội dung 1 case study; parent: thẻ cha nếu case nằm trong thư mục */
+    function renderProject(p, trigger, parent, idx) {
       $("#projectModal .modal-dialog").classList.toggle("has-plan", !!p.plan);
       $("#pmTitle").textContent = p.title;
       $("#pmClient").textContent = p.client;
@@ -1697,7 +1779,13 @@
       const reportBtn = p.report
         ? `<button class="btn btn-accent btn-sm" id="pmReport"><i class="fa-solid fa-file-pdf"></i> View Report / Dashboard</button>`
         : `<span class="btn btn-accent btn-sm is-disabled" title="File not added yet"><i class="fa-solid fa-file-pdf"></i> Report coming soon</span>`;
-      $("#pmFoot").innerHTML = linkBtn + reportBtn;
+      const backBtn = parent ? `<button class="btn btn-outline btn-sm" id="pmBack"><i class="fa-solid fa-arrow-left"></i> All scopes</button>` : "";
+      $("#pmFoot").innerHTML = backBtn + linkBtn + reportBtn;
+      $("#pmBody").scrollTop = 0;
+      if (parent) {
+        $("#pmBack").addEventListener("click", () => renderScopeFolders(parent, trigger, idx));
+        $("#pmBack").focus();
+      }
 
       $$("[data-gallery]", $("#pmBody")).forEach(g => g.addEventListener("click", () => {
         const item = p.gallery[+g.dataset.gallery];
@@ -1710,7 +1798,6 @@
         closeModal($("#projectModal"));
         setTimeout(() => openPreview({ title: "Report – " + p.title, issuer: p.client, file: p.report }, trigger), 320);
       });
-      openModal($("#projectModal"), trigger);
     }
 
     /* ---------- Case study trong ô chứng chỉ ---------- */
