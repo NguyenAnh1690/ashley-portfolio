@@ -547,6 +547,15 @@
     .preview-frame { width: 100%; height: 72vh; height: 72dvh; border: 0; border-radius: var(--radius-sm); background: var(--surface-2); }
     .preview-img { max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: var(--radius-sm); }
     .preview-body { padding: 16px; }
+    .plan-table tr.is-hl td { background: var(--accent-bg); }
+    .case-folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 8px 0; }
+    .case-folder { display: flex; gap: 16px; align-items: flex-start; text-align: left; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s ease; }
+    .case-folder:hover { border-color: var(--gold); }
+    .case-folder > i { font-size: 32px; color: var(--accent); }
+    .case-folder > span > span { display: block; }
+    .cf-session { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .cf-title { font-family: var(--font-head); font-size: 17px; font-weight: 600; margin: 2px 0 6px; }
+    .cf-desc { font-size: 14px; color: var(--text-muted); }
     .preview-figure { margin: 0 0 24px; }
     .preview-figure:last-child { margin-bottom: 0; }
     .preview-figure figcaption { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
@@ -1287,15 +1296,19 @@
                   Để "" nếu chưa có file.
          images : (TUỲ CHỌN) Nhiều ảnh trong 1 ô: [{ src: "assets/reports/ten-anh.png", caption: "..." }]
                   Vẫn phải điền "file" (1 ảnh đại diện) để ô không bị làm mờ.
-         caseStudy : (TUỲ CHỌN) Bài phân tích hiện trong popup: { title, note, table, blocks }.
-                  Có caseStudy thì ô không bị làm mờ, kể cả khi chưa có "file".
+         caseStudies : (TUỲ CHỌN) Mảng các case, mỗi case là 1 THƯ MỤC trong popup:
+                  { folder, session, desc, title, note, table, blocks }. Thêm case mới: copy 1 khối, dán vào cuối mảng.
+                  Có caseStudies thì ô không bị làm mờ, kể cả khi chưa có "file".
                   Khi điền "file", popup tự hiện thêm nút "View certificate".
        Muốn thêm ô mới: copy 1 khối { ... }, dán thêm vào cuối mảng (nhớ dấu phẩy).
        ------------------------------------------------------------------ */
     const certificatesData = [
       { title: "Data for Marketer", issuer: "Career Prep (Hung Luu)", year: "2026", kind: "certificate", icon: "fa-solid fa-database", file: "",
-        // Case study bài tập khoá học (dữ liệu giả định của khoá – không phải khách hàng thật)
-        caseStudy: {
+        // Case study bài tập khoá học (dữ liệu giả định của khoá – không phải khách hàng thật). Mỗi khối { } = 1 thư mục.
+        caseStudies: [{
+          folder: "HealthyGo – Root-Cause Analysis",
+          session: "Session 2",
+          desc: "New registered users fell 54% on a flat budget: funnel drill-down, MECE, 5 Whys and hypotheses.",
           title: "Data-Driven Case Study – HealthyGo: why did new users drop 54%?",
           note: "Course exercise on a practice dataset. Root causes are hypotheses to validate; recovery figures are projections, not achieved results.",
           table: {
@@ -1341,7 +1354,61 @@
               "H1 + H2: 14,000 × 90% × 55% = 6,930 NRU (+66% vs October) – about 76% of the September level (9,150), so a further lever is still needed for full recovery."
             ] }
           ]
-        } },
+        }, {
+          folder: "FitZone – Hypothesis Framework",
+          session: "Session 3",
+          desc: "Growing Premium subscribers sustainably, not only in campaign weeks: target and hygiene metrics with thresholds.",
+          title: "Data-Driven Case Study – FitZone: how to reach 100+ Premium subs a week without campaigns?",
+          note: "Course exercise on a practice dataset. Root causes are hypotheses to validate; targets are planned thresholds, not achieved results.",
+          table: {
+            title: "The data (7 weeks, campaign weeks highlighted)",
+            head: ["Week", "New Premium subs", "Free users (DAU)", "Workout completion", "D7 retention", "Upgrade rate", "Sessions /user/week"],
+            highlight: [3, 5],
+            rows: [
+              ["W1 – Baseline", "48", "3,200", "41%", "28%", "1.5%", "2.8"],
+              ["W2 – Baseline", "51", "3,180", "43%", "29%", "1.6%", "2.9"],
+              ["W3 – Baseline", "46", "3,150", "40%", "27%", "1.4%", "2.7"],
+              ["W4 – Campaign A (re-engagement email)", "89", "3,380", "48%", "31%", "2.6%", "3.6"],
+              ["W5 – Post-campaign", "53", "3,210", "42%", "28%", "1.6%", "2.9"],
+              ["W6 – Campaign B (in-app offer popup)", "124", "3,420", "51%", "34%", "3.6%", "4.1"],
+              ["W7 – Post-campaign", "61", "3,230", "43%", "29%", "1.9%", "3.0"]
+            ]
+          },
+          blocks: [
+            { icon: "fa-solid fa-bullseye", title: "The goal", text: "FitZone is a freemium home-workout app: Free (5 workouts a day) vs Premium (unlimited + meal plan). The goal is at least 100 new Premium subs a week, sustainably and not only in campaign weeks." },
+            { icon: "fa-solid fa-chart-line", title: "1. Describe the pattern", list: [
+              "Without a campaign, new subs stay at 46–51 a week. Campaigns lift them to 89 (email) and 124 (in-app popup).",
+              "The lift does not last: subs fall back to 53 and 61 the week after."
+            ] },
+            { icon: "fa-solid fa-filter", title: "2. Drill down: which lever?", text: "Premium subs = Free users × Upgrade rate. From the baseline of 3,177 free users and a 1.5% upgrade rate, 100 subs a week needs either:", list: [
+              "Upgrade rate of 100 / 3,177 ≈ 3.15% – already exceeded in Campaign B week (3.6%).",
+              "Or 100 / 1.5% ≈ 6,667 free users – more than double the baseline and never seen in the data.",
+              "Decision: focus on upgrade rate. Engagement rises alongside it in campaign weeks (sessions, D7 retention, workout completion)."
+            ] },
+            { icon: "fa-solid fa-sitemap", title: "3. Break down upgrade rate (MECE)", list: [
+              "Traffic quality / engagement – 2.8 sessions a week, 41% completion, 28% D7 retention: users do not yet feel Premium’s value. Priority: high.",
+              "Offer / trigger – upgrades rise only with an email or in-app popup; no natural trigger in the flow. Priority: high.",
+              "Perceived value – 5 free workouts a day may be enough for many users. Priority: medium.",
+              "Friction – upgrades still rise when the offer and trigger are right, so the process is unlikely to be the blocker. Priority: low."
+            ] },
+            { icon: "fa-solid fa-magnifying-glass", title: "4. 5 Whys – root causes to validate", list: [
+              "Root cause A – No habit loop: low sessions and retention ← no reason to come back the next day ← no streak, reminder or clear progress ← onboarding sets no personal goal or commitment. Validate with: session gaps, product audit, onboarding review, user survey.",
+              "Root cause B – No natural upgrade trigger: upgrades rise only with campaigns ← no upgrade moment in the product flow ← the popup ran as a one-off, not embedded at peak motivation. Validate with: user journey map, popup set-up, product changelog."
+            ] },
+            { icon: "fa-solid fa-flask", title: "5. Hypothesis", result: true, list: [
+              "FOR free users who have not upgraded.",
+              "IF WE have the Product team embed an automated upgrade trigger in the app, based on real streak behaviour, instead of manual campaigns.",
+              "THEN upgrade rate rises from 1.5% to at least 2.8% outside campaign weeks.",
+              "BECAUSE a streak-based trigger is relevant and reaches the most engaged users, so FOMO feels meaningful rather than spammy."
+            ] },
+            { icon: "fa-solid fa-gauge-high", title: "6. Why 2.8%, and the guardrails", result: true, list: [
+              "Campaign peak 3.6% × 75–80% = 2.7–2.88%.",
+              "Goal-based: 3.15% × 90% buffer ≈ 2.8%. It also sits inside the 2.5–4.5% benchmark range used in the exercise.",
+              "2.8% is the test threshold (≈ 89 subs a week at 3,177 free users). Reaching the full 100 needs about 3.15%, so this is a first milestone.",
+              "Hygiene metrics (baseline × 90%): D7 retention at least 25%, sessions at least 2.5 a week, workout completion at least 37%."
+            ] }
+          ]
+        }] },
       { title: "Mega Digital Marketing Course A-Z", issuer: "Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-award", file: "" },
       { title: "Business Fundamental: Marketing Strategy", issuer: "365 Careers · Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-chess", file: "" },
       { title: "Marketing Analytics For Beginner", issuer: "Udemy", year: "2025", kind: "certificate", icon: "fa-solid fa-chart-simple", file: "" },
@@ -1439,14 +1506,14 @@
     /* ---------- Render Credentials ---------- */
     function renderCredentials() {
       $("#credGrid").innerHTML = certificatesData.map((c, i) => `
-        <button class="cred-card reveal ${c.kind === "proof" ? "is-proof" : ""} ${c.file || c.caseStudy ? "" : "is-empty"}" data-cred="${i}" data-kind="${esc(c.kind)}">
+        <button class="cred-card reveal ${c.kind === "proof" ? "is-proof" : ""} ${c.file || c.caseStudies ? "" : "is-empty"}" data-cred="${i}" data-kind="${esc(c.kind)}">
           <span class="cred-icon"><i class="${esc(c.icon)}"></i></span>
           <span>
             <span class="cred-title">${esc(c.title)}</span>
             <span class="cred-meta">${esc(c.issuer)}</span><br />
             ${c.year ? `<span class="cred-year">${esc(c.year)}</span>` : `<span class="cred-year">Dashboard / Report</span>`}
-            <span class="cred-action">${c.caseStudy
-              ? `<i class="fa-solid fa-magnifying-glass-chart"></i> View case study`
+            <span class="cred-action">${c.caseStudies
+              ? `<i class="fa-solid fa-folder-open"></i> View ${c.caseStudies.length} case ${c.caseStudies.length > 1 ? "studies" : "study"}`
               : c.file
               ? `<i class="fa-solid fa-eye"></i> View file`
               : `<i class="fa-regular fa-clock"></i> File coming soon`}</span>
@@ -1623,7 +1690,10 @@
       const table = t ? `<div class="plan-sec"><h5><i class="fa-solid fa-table"></i> ${esc(t.title)}</h5>
         <div class="plan-table-wrap"><table class="plan-table">
           <thead><tr>${arr(t.head).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${arr(t.rows).map(r => `<tr>${r.map((v, i) => `<td>${i === r.length - 1 ? `<b>${esc(v)}</b>` : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+          <tbody>${arr(t.rows).map((r, ri) => {
+            const hl = arr(t.highlight).includes(ri); // highlight: số thứ tự dòng cần tô nổi (đếm từ 0); không có thì in đậm cột cuối
+            return `<tr${hl ? ' class="is-hl"' : ""}>${r.map((v, i) => `<td>${hl || (!t.highlight && i === r.length - 1) ? `<b>${esc(v)}</b>` : esc(v)}</td>`).join("")}</tr>`;
+          }).join("")}</tbody>
         </table></div></div>` : "";
       const [first, ...rest] = arr(cs.blocks);
       return `<h4 class="media-title"><i class="fa-solid fa-magnifying-glass-chart"></i> ${esc(cs.title)}</h4>
@@ -1633,16 +1703,45 @@
         <div class="csr">${rest.map(block).join("")}</div>`;
     }
 
+    /* Danh sách thư mục case study; bấm 1 thư mục để mở, có nút quay lại */
+    function renderCaseFolders(item, focusIdx) {
+      const body = $("#pvBody"), foot = $("#pvFoot");
+      const closeBtn = `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
+      const bindClose = () => $("[data-close-inline]", foot).addEventListener("click", () => closeModal($("#previewModal")));
+      body.innerHTML = `<div class="case-folders">${item.caseStudies.map((cs, i) => `
+        <button class="case-folder" data-case="${i}">
+          <i class="fa-solid fa-folder"></i>
+          <span><span class="cf-session">${esc(cs.session || "")}</span>
+          <span class="cf-title">${esc(cs.folder || cs.title)}</span>
+          <span class="cf-desc">${esc(cs.desc || "")}</span></span>
+        </button>`).join("")}</div>`;
+      foot.innerHTML = (item.file ? `<a class="btn btn-accent btn-sm" href="${esc(fileUrl(item.file))}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> View certificate</a>` : "") + closeBtn;
+      bindClose();
+      body.scrollTop = 0;
+      $$("[data-case]", body).forEach(f => f.addEventListener("click", () => {
+        const i = +f.dataset.case;
+        body.innerHTML = caseStudyHTML(item.caseStudies[i]);
+        body.scrollTop = 0;
+        foot.innerHTML = `<button class="btn btn-accent btn-sm" data-case-back><i class="fa-solid fa-arrow-left"></i> All case studies</button>` + closeBtn;
+        bindClose();
+        const back = $("[data-case-back]", foot);
+        back.addEventListener("click", () => renderCaseFolders(item, i));
+        back.focus();
+      }));
+      if (focusIdx != null) $(`[data-case="${focusIdx}"]`, body).focus();
+    }
+
     /* ---------- Preview modal (PDF / ảnh) ---------- */
     function openPreview(item, trigger) {
       $("#pvTitle").textContent = item.title;
       $("#pvSub").textContent = [item.issuer, item.year].filter(Boolean).join(" · ");
       const body = $("#pvBody"), foot = $("#pvFoot");
-      if (item.caseStudy) {
-        body.innerHTML = caseStudyHTML(item.caseStudy);
-        foot.innerHTML = (item.file ? `<a class="btn btn-accent btn-sm" href="${esc(fileUrl(item.file))}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> View certificate</a>` : "")
-          + `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
-      } else if (!item.file) {
+      if (Array.isArray(item.caseStudies) && item.caseStudies.length) {
+        renderCaseFolders(item);
+        openModal($("#previewModal"), trigger);
+        return;
+      }
+      if (!item.file) {
         body.innerHTML = `<div class="empty-media" style="aspect-ratio:auto;min-height:280px">
           <i class="fa-regular fa-file"></i><div>File coming soon.</div>
           <code>file: "assets/certificates/ten-file.pdf"</code></div>`;
