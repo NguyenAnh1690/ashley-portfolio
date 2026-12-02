@@ -544,6 +544,34 @@
     .empty-media i { font-size: 30px; opacity: .6; }
     .empty-media code { font-size: 12.5px; background: var(--surface); padding: 2px 8px; border-radius: 6px; }
 
+    /* ---------- Trình xem ảnh/video (lightbox) có nút chuyển tới / lui ---------- */
+    .lightbox { position: fixed; inset: 0; z-index: 250; display: flex; flex-direction: column; background: rgba(11, 10, 11, .94); color: #fff; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lb-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+    .lb-count { font-family: var(--font-head); font-weight: 600; font-size: 14px; color: var(--gold-soft); white-space: nowrap; }
+    .lb-caption { flex: 1; min-width: 0; font-size: 14px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-btn { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; text-decoration: none; transition: background .2s, border-color .2s; }
+    .lb-btn:hover, .lb-btn:focus-visible { background: var(--accent); border-color: var(--accent); }
+    .lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 76px; touch-action: pan-y; }
+    .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-sm); background: #fff; user-select: none; }
+    .lb-stage .video-frame, .lb-stage .empty-media { width: min(100%, 1000px); }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 20px; }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-thumbs { display: flex; gap: 8px; padding: 14px 18px 18px; overflow-x: auto; justify-content: center; }
+    .lb-thumb { flex: 0 0 auto; width: 72px; height: 50px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s; }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .lb-thumb:hover { opacity: .9; }
+    .lb-thumb.active { opacity: 1; border-color: var(--accent); }
+    .lightbox.single .lb-nav, .lightbox.single .lb-thumbs { display: none; }
+    @media (max-width: 720px) {
+      .lb-stage { padding: 0 10px 64px; }
+      .lb-nav { top: auto; bottom: 8px; transform: none; width: 46px; height: 46px; }
+      .lb-prev { left: calc(50% - 56px); }
+      .lb-next { right: calc(50% - 56px); }
+      .lb-thumbs { justify-content: flex-start; }
+    }
+
     .preview-frame { width: 100%; height: 72vh; height: 72dvh; border: 0; border-radius: var(--radius-sm); background: var(--surface-2); }
     .preview-img { max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: var(--radius-sm); }
     .preview-body { padding: 16px; }
@@ -559,6 +587,7 @@
     .preview-figure { margin: 0 0 24px; }
     .preview-figure:last-child { margin-bottom: 0; }
     .preview-figure figcaption { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .preview-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
     .preview-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 
     /* Toast */
@@ -930,6 +959,22 @@
       <div class="modal-body preview-body" id="pvBody"></div>
       <div class="modal-foot" id="pvFoot"></div>
     </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX: XEM ẢNH / VIDEO (chuyển tới – lui) ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <div class="lb-top">
+      <span class="lb-count" id="lbCount"></span>
+      <span class="lb-caption" id="lbCaption"></span>
+      <a class="lb-btn" id="lbOpen" href="#" target="_blank" rel="noopener" aria-label="Open full size" title="Open full size"><i class="fa-solid fa-up-right-from-square"></i></a>
+      <button class="lb-btn" id="lbClose" aria-label="Close viewer" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous" title="Previous (←)"><i class="fa-solid fa-chevron-left"></i></button>
+      <div id="lbMedia" style="display:contents"></div>
+      <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next" title="Next (→)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="lb-thumbs" id="lbThumbs"></div>
   </div>
 
   <script>
@@ -1707,7 +1752,8 @@
     }
     $$(".modal").forEach(m => $$("[data-close]", m).forEach(el => el.addEventListener("click", () => closeModal(m))));
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") $$(".modal.open").forEach(closeModal);
+      // đang mở trình xem ảnh → Esc chỉ đóng trình xem ảnh, giữ popup dự án
+      if (e.key === "Escape" && !$("#lightbox").classList.contains("open")) $$(".modal.open").forEach(closeModal);
     });
 
     /* ---------- Digital plan (số liệu tuyệt đối luôn hiển thị dạng ô khoá) ---------- */
@@ -1778,6 +1824,76 @@
       </div>`;
     }
 
+    /* ---------- Trình xem ảnh/video: nút ‹ ›, phím ← →, vuốt trên điện thoại ---------- */
+    const lb = { slides: [], i: 0, trigger: null };
+    function renderLightbox() {
+      const s = lb.slides[lb.i], n = lb.slides.length;
+      if (!s) return;
+      $("#lbCount").textContent = `${lb.i + 1} / ${n}`;
+      $("#lbCaption").textContent = s.caption || "";
+      $("#lbMedia").innerHTML = s.type === "video" ? videoHTML(s.video)
+        : `<img src="${esc(fileUrl(s.src))}" alt="${esc(s.caption || "")}" draggable="false" />`;
+      const open = $("#lbOpen");
+      open.style.display = s.type === "image" ? "" : "none";
+      if (s.type === "image") open.href = fileUrl(s.src);
+      $$(".lb-thumb", $("#lbThumbs")).forEach((t, k) => {
+        t.classList.toggle("active", k === lb.i);
+        if (k === lb.i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+      });
+      const act = $(".lb-thumb.active", $("#lbThumbs"));
+      if (act) act.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    function lightboxGo(step) {
+      const n = lb.slides.length;
+      if (n < 2) return;
+      lb.i = (lb.i + step + n) % n; // quay vòng: ảnh cuối → ảnh đầu
+      renderLightbox();
+    }
+    function openLightbox(slides, start, trigger) {
+      if (!slides.length) return;
+      lb.slides = slides; lb.i = start || 0; lb.trigger = trigger;
+      const box = $("#lightbox");
+      box.classList.toggle("single", slides.length < 2);
+      $("#lbThumbs").innerHTML = slides.map((s, k) => `
+        <button class="lb-thumb" data-lb="${k}" aria-label="Go to ${k + 1}: ${esc(s.caption || "")}">
+          ${s.type === "video" ? `<i class="fa-solid fa-circle-play"></i>` : `<img src="${esc(fileUrl(s.src))}" alt="" loading="lazy" />`}
+        </button>`).join("");
+      $$("[data-lb]", $("#lbThumbs")).forEach(t => t.addEventListener("click", () => { lb.i = +t.dataset.lb; renderLightbox(); }));
+      box.classList.add("open");
+      box.setAttribute("aria-hidden", "false");
+      renderLightbox();
+      setTimeout(() => (slides.length > 1 ? $("#lbNext") : $("#lbClose")).focus(), 50);
+    }
+    function closeLightbox() {
+      const box = $("#lightbox");
+      if (!box.classList.contains("open")) return;
+      box.classList.remove("open");
+      box.setAttribute("aria-hidden", "true");
+      setTimeout(() => { if (!box.classList.contains("open")) $("#lbMedia").innerHTML = ""; }, 260); // dừng video
+      if (lb.trigger) lb.trigger.focus();
+    }
+    $("#lbPrev").addEventListener("click", () => lightboxGo(-1));
+    $("#lbNext").addEventListener("click", () => lightboxGo(1));
+    $("#lbClose").addEventListener("click", closeLightbox);
+    $("#lbStage").addEventListener("click", e => { if (e.target === e.currentTarget) closeLightbox(); }); // bấm vùng tối để đóng
+    document.addEventListener("keydown", e => {
+      if (!$("#lightbox").classList.contains("open")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); lightboxGo(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); lightboxGo(-1); }
+      else if (e.key === "Escape") closeLightbox();
+    });
+    (() => { // vuốt trái/phải trên điện thoại để chuyển ảnh
+      let x0 = null, y0 = 0;
+      const st = $("#lbStage");
+      st.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      st.addEventListener("touchend", e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lightboxGo(dx < 0 ? 1 : -1);
+        x0 = null;
+      }, { passive: true });
+    })();
+
     /* ---------- Project modal ---------- */
     function openProject(i, trigger) {
       const p = projectsData[i];
@@ -1838,10 +1954,13 @@
         $("#pmBack").focus();
       }
 
+      // Bấm ảnh → mở trình xem ảnh ngay trên popup; chuyển tới/lui qua tất cả ảnh (+ video demo nếu có)
+      const slides = (Array.isArray(p.gallery) ? p.gallery : []).filter(g => g && g.src)
+        .map(g => ({ type: "image", src: g.src, caption: g.caption || p.title }));
+      if (p.video && p.video.src) slides.push({ type: "video", video: p.video, caption: "Demo video – " + p.title });
       $$("[data-gallery]", $("#pmBody")).forEach(g => g.addEventListener("click", () => {
-        const item = p.gallery[+g.dataset.gallery];
-        closeModal($("#projectModal"));
-        setTimeout(() => openPreview({ title: item.caption || p.title, issuer: p.title, file: item.src }, trigger), 320);
+        const src = (p.gallery[+g.dataset.gallery] || {}).src;
+        openLightbox(slides, Math.max(0, slides.findIndex(sl => sl.src === src)), g);
       }));
 
       const rb = $("#pmReport");
@@ -1919,12 +2038,18 @@
           <code>file: "assets/certificates/ten-file.pdf"</code></div>`;
         foot.innerHTML = `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
       } else if (Array.isArray(item.images) && item.images.length) {
-        body.innerHTML = item.images.map(g => `
+        body.innerHTML = item.images.map((g, i) => `
           <figure class="preview-figure">
             <figcaption>${esc(g.caption || "")}</figcaption>
-            <a href="${esc(fileUrl(g.src))}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || item.title)}" /></a>
+            <button class="preview-zoom" data-img="${i}" title="Click to enlarge"><img src="${esc(fileUrl(g.src))}" alt="${esc(g.caption || item.title)}" /></button>
           </figure>`).join("");
         foot.innerHTML = `<button class="btn btn-outline btn-sm" data-close-inline><i class="fa-solid fa-xmark"></i> Close</button>`;
+        // Bấm ảnh → mở trình xem ảnh có nút chuyển tới / lui
+        const slides = item.images.filter(g => g && g.src).map(g => ({ type: "image", src: g.src, caption: g.caption || item.title }));
+        $$("[data-img]", body).forEach(b => b.addEventListener("click", () => {
+          const src = (item.images[+b.dataset.img] || {}).src;
+          openLightbox(slides, Math.max(0, slides.findIndex(sl => sl.src === src)), b);
+        }));
       } else {
         const url = fileUrl(item.file);
         body.innerHTML = isImage(item.file)
